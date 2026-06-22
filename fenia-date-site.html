@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για τη Φένια ❤️</title>
+<style>
+body{font-family:Arial,sans-serif;height:100vh;margin:0;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#fff,#ffe6ef)}
+.container{width:90%;max-width:500px;background:white;padding:30px;border-radius:25px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+button{padding:12px 20px;border:none;border-radius:20px;margin:10px;cursor:pointer}
+#yesBtn{background:#ff4d88;color:white}
+#noBtn{position:absolute;background:#ddd}
+.hidden{display:none}
+.food{padding:10px;background:#ffe6ef;margin:8px;border-radius:12px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="step1">
+<h1>👀 Μια σημαντική ερώτηση...</h1>
+<p>Φένια, θα έβγαινες μαζί μου; ❤️</p>
+<button id="yesBtn">Ναι 😍</button>
+<button id="noBtn">Όχι 🙃</button>
+</div>
+<div id="step2" class="hidden">
+<h2>Πότε;</h2>
+<input type="date" id="date"><br><br>
+<input type="time" id="time"><br><br>
+<button id="nextBtn">Συνέχεια</button>
+</div>
+<div id="step3" class="hidden">
+<h2>Τι θα φάμε; 🍽️</h2>
+<div class="food">🍕 Πίτσα</div>
+<div class="food">🍔 Μπέργκερ</div>
+<div class="food">🌯 Σουβλάκι</div>
+<div class="food">🍣 Σούσι</div>
+<div class="food">🍝 Μακαρόνια</div>
+</div>
+<div id="final" class="hidden"><h2 id="result"></h2></div>
+</div>
+<script>
+let no=document.getElementById("noBtn");
+no.onmouseover=()=>{
+no.style.left=Math.random()*250+"px";
+no.style.top=Math.random()*150+"px";
+};
+yesBtn.onclick=()=>{step1.classList.add("hidden");step2.classList.remove("hidden")}
+nextBtn.onclick=()=>{step2.classList.add("hidden");step3.classList.remove("hidden")}
+document.querySelectorAll(".food").forEach(x=>{
+x.onclick=()=>{
+step3.classList.add("hidden");
+final.classList.remove("hidden");
+result.innerHTML=`Ραντεβού στις ${date.value} στις ${time.value} για ${x.innerText} ❤️`
+}
+})
+</script>
+</body>
+</html>
